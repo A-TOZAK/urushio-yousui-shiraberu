@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漆生用水 ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>/* 漆生用水 しらべるページ（4年 社会）。色は墨・藍・朱の3色。書体はUDデジタル教科書体（なければBIZ UDPゴシック） */
+:root{
+  --ink:#1D2327; --ai:#1F4E79; --shu:#B5402A; --paper:#FFFFFF; --tint:#E8EEF4; --line:#C3CCD4; --sub:#5F676F;
+  --shu-tint:#F7ECE9; --bg:#F6F7F8;
+  --font:"UDDigiKyokasho ProN","UD デジタル 教科書体 N-R","UD Digi Kyokasho N-R","UD Digi Kyokasho NK-R","BIZ UDPGothic","Hiragino Sans",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:20px;line-height:2.05;overflow-x:clip}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:var(--ai)}
+ruby rt{font-size:.5em;color:var(--sub);letter-spacing:0;font-weight:400}
+.ph{word-break:auto-phrase;text-wrap:pretty;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+/* ヘッダー */
+header.top{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-top:6px;padding-bottom:6px}
+.brand{font-weight:700;font-size:19px;line-height:1.5;margin-right:auto;text-decoration:none;color:var(--ink)}
+.brand small{display:block;font-size:13px;color:var(--sub);font-weight:400}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.4;padding:8px 12px;border-radius:6px;white-space:nowrap}
+nav.tabs a:hover{background:var(--tint)}
+nav.tabs a.on{background:var(--ai);color:#fff}
+@media (max-width:760px){header.top .wrap{flex-wrap:wrap}.brand{width:100%}nav.tabs{width:100%}}
+
+/* ヒーロー：学習問題 */
+.hero{background:var(--paper);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;padding-top:28px;padding-bottom:28px;align-items:center}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.kicker{font-size:16px;color:var(--ai);font-weight:700;letter-spacing:.08em}
+.mondai{border:3px solid var(--ink);border-radius:4px;padding:16px 20px 14px;position:relative;margin-top:22px;background:#fff}
+.mondai .lab{position:absolute;top:-17px;left:14px;background:var(--ink);color:#fff;font-size:16px;line-height:1;padding:8px 12px}
+.mondai p{font-size:25px;font-weight:700;line-height:2.1}
+.hero figure img{border:1px solid var(--line);width:100%;height:440px;object-fit:cover;object-position:50% 45%}
+@media (max-width:760px){.hero figure img{height:300px}}
+figcaption,.cap{font-size:14px;color:var(--sub);line-height:1.7;margin-top:6px}
+
+/* 区切り */
+section.blk{padding:36px 0 8px}
+h2.sec{font-size:28px;line-height:1.6;display:flex;gap:12px;align-items:baseline;margin-bottom:6px}
+h2.sec .n{font-size:16px;color:#fff;background:var(--ai);border-radius:20px;padding:2px 12px;flex:0 0 auto;line-height:1.7}
+.lead{color:var(--sub);font-size:18px;margin-bottom:16px}
+
+/* 調べる手順 */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 6px;counter-reset:s}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:17px;line-height:1.75;counter-increment:s;position:relative}
+.steps li::before{content:counter(s);display:inline-block;width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--ai);text-align:center;line-height:28px;font-weight:700;margin-right:6px}
+.steps li.today{border:2px solid var(--shu)}
+.steps li .when{display:block;font-size:13px;color:var(--shu);margin-top:2px}
+
+/* 今日の問い */
+.toi{background:#fff;border:2px solid var(--shu);border-radius:6px;padding:14px 18px;margin:10px 0 18px}
+.toi .lab{display:inline-block;background:var(--shu);color:#fff;font-size:15px;line-height:1;padding:7px 10px;border-radius:3px;margin-bottom:6px}
+.toi p{font-size:24px;font-weight:700;line-height:2}
+.toi .date{font-size:15px;color:var(--sub)}
+
+/* 予想 */
+.yosou{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.yo{background:#fff;border:1px dashed var(--ai);border-radius:20px;padding:4px 14px;font-size:17px;line-height:1.9}
+.yo b{color:var(--ai);font-weight:700;margin-right:4px}
+h3.sub{font-size:20px;margin:18px 0 6px;color:var(--ai)}
+
+/* 資料カード */
+.cards{display:grid;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card .hd{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:#fff}
+.card .no{font-weight:700;color:#fff;background:var(--ai);border-radius:4px;padding:2px 10px;font-size:16px;line-height:1.7;flex:0 0 auto}
+.card .kind{font-size:14px;color:var(--ai);border:1px solid var(--ai);border-radius:3px;padding:0 8px;line-height:1.8;flex:0 0 auto}
+.card .kind.k2{color:var(--shu);border-color:var(--shu)}
+.card .kind.k3{color:var(--sub);border-color:var(--sub)}
+.card h3{font-size:21px;line-height:1.6}
+.card .bd{padding:14px 18px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.card .bd.two{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+@media (max-width:760px){.card .bd.two{grid-template-columns:1fr}}
+.card .txt p{margin-bottom:8px}
+.card .fig{border:1px solid var(--line);border-radius:4px;padding:6px;background:#fff}
+.look{background:var(--tint);border-radius:6px;padding:8px 14px;font-size:18px}
+.look .lab{font-weight:700;color:var(--ai);margin-right:6px}
+.look ul{list-style:none}
+.look li::before{content:"・";color:var(--ai)}
+.kakunin{font-size:15px;color:var(--sub);line-height:1.8}
+.kakunin b{color:var(--ai)}
+.src{font-size:13.5px;color:var(--sub);line-height:1.7;border-top:1px solid var(--line);padding:8px 18px;background:#FBFBFC}
+.src a{word-break:break-all}
+.quote{border-left:4px solid var(--ai);padding:4px 12px;margin:6px 0;background:#FAFBFC}
+.wakaran{border:2px dashed var(--shu);border-radius:6px;padding:8px 14px;background:var(--shu-tint)}
+.wakaran .lab{font-weight:700;color:var(--shu)}
+
+/* 表 */
+table.t{border-collapse:collapse;width:100%;font-size:18px;line-height:1.8;background:#fff}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;vertical-align:top;text-align:left}
+table.t th{background:var(--tint);font-weight:700;white-space:nowrap}
+.tscroll{overflow-x:auto}
+
+/* ノートに書こう・まとめ */
+.note{background:#fff;border:2px solid var(--ai);border-radius:8px;padding:14px 18px;margin:20px 0}
+.note .lab{font-weight:700;color:var(--ai);font-size:19px}
+.matome{border:3px solid var(--ai);border-radius:6px;padding:10px 16px;margin-top:8px;background:#fff}
+.hatena{background:var(--shu-tint);border-radius:8px;padding:12px 18px;margin:16px 0}
+.hatena .lab{font-weight:700;color:var(--shu)}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--ai);font-weight:700;list-style:none;display:inline-block;border:1px solid var(--ai);border-radius:20px;padding:2px 14px;font-size:17px}
+summary::-webkit-details-marker{display:none}
+details[open] summary{background:var(--ai);color:#fff}
+
+/* 年表 */
+.nenpyo{list-style:none;border-left:4px solid var(--tint);margin-left:70px;padding-left:0}
+.nenpyo li{position:relative;padding:8px 0 10px 22px}
+.nenpyo li::before{content:"";position:absolute;left:-11px;top:20px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--ai)}
+.nenpyo li.key::before{background:var(--shu);border-color:var(--shu)}
+.nenpyo .yr{position:absolute;left:-82px;top:6px;width:62px;text-align:right;font-weight:700;font-size:17px;line-height:1.7}
+.nenpyo .wa{display:block;font-size:13px;color:var(--sub);line-height:1.4}
+.nenpyo .ev{font-size:18px}
+.nenpyo .sr{display:block;font-size:13px;color:var(--sub);line-height:1.6}
+
+/* 答えの型 */
+.kata{background:#fff;border:2px solid var(--ink);border-radius:6px;padding:14px 18px;font-size:21px;line-height:2.3}
+.kata .blank{display:inline-block;min-width:6em;border-bottom:2px solid var(--shu);color:var(--shu);text-align:center;padding:0 6px;line-height:1.6}
+
+/* フッター */
+footer{margin-top:40px;background:#fff;border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--sub);line-height:1.8}
+footer h4{color:var(--ink);font-size:16px;margin:12px 0 4px}
+footer ul{padding-left:1.2em}
+
+.only-print{display:none}
+@media print{header.top,nav.tabs,details summary{display:none}body{background:#fff;font-size:16px}.card{break-inside:avoid}}
+
+@media (max-width:760px){.card .bd{padding:12px 12px 14px}.card .hd{flex-wrap:wrap;padding:10px 12px}.toi p{font-size:21px}.mondai p{font-size:21px}h2.sec{font-size:23px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><ruby>漆生用水<rt>うるしおようすい</rt></ruby>ノート<small>5mm<ruby>方眼<rt>ほうがん</rt></ruby>のノート（B5の見開き）</small></a><nav class="tabs"><a href="notes.html#h03">1時間目</a><a href="notes.html#h04">2時間目</a><a href="notes.html#h05">3時間目</a><a href="index.html">しらべるページ</a></nav></div></header>
+<div class="hero"><div class="wrap" style="display:block"><p class="kicker">4年社会　<ruby>漆生用水<rt>うるしおようすい</rt></ruby>を調べよう</p>
+<p class="ph" style="margin-top:10px">1時間ごとのノートです。問いと表の見出しは、はじめから書いてあります。調べてわかったことと、<ruby>資料<rt>しりょう</rt></ruby>の番号を書きこもう。</p></div></div>
+<section class="blk" id="h03"><div class="wrap">
+<h2 class="sec"><span class="n">1時間目</span><span class="ph"><ruby>漆生用水<rt>うるしおようすい</rt></ruby>は、だれが、なんのために作ったのだろう</span></h2>
+<p class="lead">12月11日（金）2校時</p>
+<div class="card"><div class="hd"><h3 class="ph">配るノート</h3></div><div class="bd">
+<a href="notes/h03_note.png" target="_blank" rel="noopener"><img src="notes/h03_note.png" alt="第3時の配るノート" loading="lazy" style="border:1px solid var(--line)"></a>
+<p class="cap"><ruby>画像<rt>がぞう</rt></ruby>をおすと大きく見られます。<a href="notes/h03_note.pdf" target="_blank" rel="noopener">いんさつ用（PDF）</a></p></div></div>
+<details><summary>書き終わったノートの<ruby>例<rt>れい</rt></ruby>を見る</summary>
+<div class="card" style="margin-top:10px"><div class="bd">
+<a href="notes/h03_rei.png" target="_blank" rel="noopener"><img src="notes/h03_rei.png" alt="第3時のノートの書き終わりの例" loading="lazy" style="border:1px solid var(--line)"></a>
+<p class="cap">青い字が、書きこむところの<ruby>例<rt>れい</rt></ruby>です。自分のことばで書こう。<a href="notes/h03_rei.pdf" target="_blank" rel="noopener">いんさつ用（PDF）</a></p></div></div></details>
+</div></section><section class="blk" id="h04"><div class="wrap">
+<h2 class="sec"><span class="n">2時間目</span><span class="ph"><ruby>漆生用水<rt>うるしおようすい</rt></ruby>は、どうやって作ったのだろう</span></h2>
+<p class="lead">12月15日（火）4校時</p>
+<div class="card"><div class="hd"><h3 class="ph">配るノート</h3></div><div class="bd">
+<a href="notes/h04_note.png" target="_blank" rel="noopener"><img src="notes/h04_note.png" alt="第4時の配るノート" loading="lazy" style="border:1px solid var(--line)"></a>
+<p class="cap"><ruby>画像<rt>がぞう</rt></ruby>をおすと大きく見られます。<a href="notes/h04_note.pdf" target="_blank" rel="noopener">いんさつ用（PDF）</a></p></div></div>
+<details><summary>書き終わったノートの<ruby>例<rt>れい</rt></ruby>を見る</summary>
+<div class="card" style="margin-top:10px"><div class="bd">
+<a href="notes/h04_rei.png" target="_blank" rel="noopener"><img src="notes/h04_rei.png" alt="第4時のノートの書き終わりの例" loading="lazy" style="border:1px solid var(--line)"></a>
+<p class="cap">青い字が、書きこむところの<ruby>例<rt>れい</rt></ruby>です。自分のことばで書こう。<a href="notes/h04_rei.pdf" target="_blank" rel="noopener">いんさつ用（PDF）</a></p></div></div></details>
+</div></section><section class="blk" id="h05"><div class="wrap">
+<h2 class="sec"><span class="n">3時間目</span><span class="ph"><ruby>漆生用水<rt>うるしおようすい</rt></ruby>は、なぜ400年も使い<ruby>続<rt>つづ</rt></ruby>けているのだろう</span></h2>
+<p class="lead">12月18日（金）2校時</p>
+<div class="card"><div class="hd"><h3 class="ph">配るノート</h3></div><div class="bd">
+<a href="notes/h05_note.png" target="_blank" rel="noopener"><img src="notes/h05_note.png" alt="第5時の配るノート" loading="lazy" style="border:1px solid var(--line)"></a>
+<p class="cap"><ruby>画像<rt>がぞう</rt></ruby>をおすと大きく見られます。<a href="notes/h05_note.pdf" target="_blank" rel="noopener">いんさつ用（PDF）</a></p></div></div>
+<details><summary>書き終わったノートの<ruby>例<rt>れい</rt></ruby>を見る</summary>
+<div class="card" style="margin-top:10px"><div class="bd">
+<a href="notes/h05_rei.png" target="_blank" rel="noopener"><img src="notes/h05_rei.png" alt="第5時のノートの書き終わりの例" loading="lazy" style="border:1px solid var(--line)"></a>
+<p class="cap">青い字が、書きこむところの<ruby>例<rt>れい</rt></ruby>です。自分のことばで書こう。<a href="notes/h05_rei.pdf" target="_blank" rel="noopener">いんさつ用（PDF）</a></p></div></div></details>
+</div></section>
+<footer><div class="wrap"><p><a href="index.html">しらべるページにもどる</a></p></div></footer>
+</body></html>
